@@ -18,6 +18,6 @@ SELECT
     volume_sold_gallons
 FROM
     {{ source('iowa_liquor_sales', 'sales') }}
-WHERE
+/* WHERE
     -- Filter for a single day for development
-    date = '2021-06-02'
+    date = '2021-06-03' */
