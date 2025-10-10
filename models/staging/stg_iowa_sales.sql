@@ -1,4 +1,13 @@
 SELECT
+    -- Primary key
+    invoice_and_item_number,
+    
+    -- Foreign keys
+    store_number,
+    item_number,
+
+    -- Transaction info
+    date,
     pack,
     bottle_volume_ml,
     state_bottle_cost,
@@ -6,9 +15,7 @@ SELECT
     bottles_sold,
     sale_dollars,
     volume_sold_liters,
-    volume_sold_gallons,
-    store_number,
-    item_number
+    volume_sold_gallons
 FROM
     {{ source('iowa_liquor_sales', 'sales') }}
 WHERE
