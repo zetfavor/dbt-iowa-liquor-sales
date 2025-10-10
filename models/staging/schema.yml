@@ -1,8 +1,28 @@
-version: 2
-
 sources:
   - name: iowa_liquor_sales
     database: bigquery-public-data
     schema: iowa_liquor_sales
     tables:
       - name: sales
+
+models:
+  - name: stg_iowa_sales
+    columns:
+      - name: invoice_and_item_number
+        tests:
+          - unique
+          - not_null
+
+  - name: stg_iowa_stores
+    columns:
+      - name: store_number
+        tests:
+          - unique
+          - not_null
+
+  - name: stg_iowa_products
+    columns:
+      - name: item_number
+        tests:
+          - unique
+          - not_null
