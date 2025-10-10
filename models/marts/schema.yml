@@ -1,0 +1,25 @@
+version: 2
+
+models:
+  - name: fct_sales
+    description: "Final sales fact table joining sales, stores, and products."
+    columns:
+      - name: invoice_and_item_number
+        description: "The unique identifier for a sales line item."
+        tests:
+          - unique
+          - not_null
+
+      - name: store_number
+        description: "Foreign key to the stores table."
+        tests:
+          - relationships:
+              arguments:
+                to: ref('stg_iowa_stores')
+                field: store_number
+      - name: item_number
+        description: "Foreign key to the products table."
+        tests:
+          # We will not add a relationship test here yet, as there might be items in sales
+          # that are no longer in our de-duplicated products table. This is a common scenario.
+          - not_null
